@@ -344,9 +344,13 @@ input::placeholder {
   font-variant-numeric: tabular-nums;
 }
 
+.game-stage {
+  position: relative;
+}
+
 .game-canvas {
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 420 / 580;
   overflow: hidden;
   border-radius: 12px;
   background: #172d29;
@@ -355,6 +359,83 @@ input::placeholder {
 
 .game-canvas canvas {
   display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 12px;
+  background: rgba(10, 21, 18, 0.82);
+  color: #ecf0e7;
+  text-align: center;
+}
+
+.game-overlay[hidden] {
+  display: none;
+}
+
+.overlay-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.overlay-message {
+  max-width: 300px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c3d1c8;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.overlay-actions button {
+  width: auto;
+}
+
+.touch-controls {
+  display: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.touch-controls button {
+  min-height: 50px;
+  padding: 8px;
+  border: 1px solid #c9d0c2;
+  border-radius: 10px;
+  background: #f4f6ef;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.touch-controls button:active {
+  background: #e3e8da;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .touch-controls {
+    display: grid;
+  }
 }
 
 .game-footer {

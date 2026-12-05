@@ -7,27 +7,27 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="theme-color" content="#ecf0e7" />
-    <title>星光收集 · 活动游戏</title>
+    <title>俄罗斯方块</title>
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar">
-        <div class="brand" aria-label="星光收集">
-          <span class="brand-mark" aria-hidden="true">✦</span>
-          <span>星光收集</span>
+        <div class="brand" aria-label="俄罗斯方块">
+          <span class="brand-mark" aria-hidden="true">▦</span>
+          <span>俄罗斯方块</span>
         </div>
         <span id="environment-badge" class="environment-badge" hidden></span>
       </header>
 
       <section id="boot-view" class="panel boot-panel" aria-live="polite">
         <span class="eyebrow">ACTIVITY GAME</span>
-        <h1>正在进入活动…</h1>
-        <p>读取活动规则和安全配置。</p>
+        <h1>正在进入游戏…</h1>
+        <p>读取游戏配置。</p>
       </section>
 
       <section id="entry-view" class="panel" hidden>
-        <span class="eyebrow">活动小游戏</span>
-        <h1 id="activity-title">星光收集</h1>
+        <span class="eyebrow">休闲小游戏</span>
+        <h1 id="activity-title">俄罗斯方块</h1>
         <p id="activity-meta" class="lede"></p>
         <div class="entry-choices">
           <button id="guest-button" class="choice-button" type="button">
@@ -53,8 +53,8 @@
           ← 返回选择
         </button>
         <span class="eyebrow">手机验证码登录</span>
-        <h1>登录参与活动</h1>
-        <p class="lede">验证成功后将恢复本活动存档，并进入游戏。</p>
+        <h1>登录参与俄罗斯方块</h1>
+        <p class="lede">验证成功后将恢复游戏存档，并进入游戏。</p>
         <form id="login-form" class="login-form">
           <div class="field">
             <label for="phone">手机号</label>
@@ -95,7 +95,7 @@
         <div class="game-heading">
           <div>
             <span id="identity-badge" class="eyebrow">游客</span>
-            <h1>星光收集</h1>
+            <h1>俄罗斯方块</h1>
           </div>
           <div class="heading-actions">
             <button id="open-rewards" class="text-button" type="button" hidden>
@@ -107,20 +107,72 @@
           </div>
         </div>
         <div class="progress" aria-label="游戏进度">
-          <span>本轮收集 <output id="round-score">0 / 6</output></span>
-          <span>剩余 <output id="round-time">30 秒</output></span>
+          <span>分数 <output id="score-value">0</output></span>
+          <span>等级 <output id="level-value">1</output></span>
+          <span>消行 <output id="lines-value">0</output></span>
           <span>最高分 <output id="best-score">0</output></span>
           <span>已完成 <output id="completed-runs">0 局</output></span>
         </div>
-        <div
-          id="game"
-          class="game-canvas"
-          aria-label="点击画面中亮起的星星"
-        ></div>
+        <div class="game-stage">
+          <div
+            id="game"
+            class="game-canvas"
+            aria-label="俄罗斯方块棋盘"
+          ></div>
+          <div id="game-overlay" class="game-overlay" hidden>
+            <p id="overlay-title" class="overlay-title">准备开始</p>
+            <p id="overlay-message" class="overlay-message">
+              方向键移动与旋转，空格硬降，P 或 Esc 暂停。
+            </p>
+            <div class="overlay-actions">
+              <button id="overlay-primary" class="primary" type="button">
+                开始游戏
+              </button>
+              <button
+                id="overlay-secondary"
+                class="secondary"
+                type="button"
+                hidden
+              >
+                返回选择
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="touch-controls" class="touch-controls" aria-label="触屏操作">
+          <button type="button" data-tetris-action="left" aria-label="左移">
+            ←
+          </button>
+          <button type="button" data-tetris-action="rotate" aria-label="旋转">
+            ⟳
+          </button>
+          <button type="button" data-tetris-action="right" aria-label="右移">
+            →
+          </button>
+          <button type="button" data-tetris-action="soft" aria-label="软降">
+            ↓
+          </button>
+          <button
+            type="button"
+            data-tetris-action="hard"
+            class="touch-wide"
+            aria-label="硬降"
+          >
+            硬降
+          </button>
+          <button
+            type="button"
+            data-tetris-action="pause"
+            class="touch-wide"
+            aria-label="暂停"
+          >
+            暂停
+          </button>
+        </div>
         <div class="game-footer">
           <div>
             <p id="game-status" class="game-status" role="status">
-              点击开始收集。
+              点击开始游戏。
             </p>
             <p id="save-status" class="save-status" role="status"></p>
           </div>
@@ -128,8 +180,11 @@
             <button id="retry-save" class="secondary" type="button" hidden>
               重试保存
             </button>
+            <button id="pause-game" class="secondary" type="button">
+              暂停
+            </button>
             <button id="start-game" class="primary" type="button">
-              开始收集
+              开始游戏
             </button>
           </div>
         </div>

@@ -13,10 +13,15 @@ export function createEmptyProgress(): GameSaveData {
 export function applyFinishedRun(
   current: GameSaveData,
   durationMS: number,
+  /** Tetris score for the run. Omit for activity-only runs. */
+  runScore?: number,
 ): GameSaveData {
   const duration = Math.max(0, Math.round(Number.isFinite(durationMS) ? durationMS : 0));
   const completed = current.state.completed_runs + 1;
-  const score = STARS_PER_RUN;
+  const score =
+    runScore === undefined || !Number.isFinite(runScore)
+      ? STARS_PER_RUN
+      : Math.max(0, Math.round(runScore));
   return {
     state: {
       completed_runs: completed,

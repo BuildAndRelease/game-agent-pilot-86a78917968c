@@ -20,9 +20,12 @@ describe("activity locator", () => {
     ).toEqual({ gameID: "g2", activityID: "a2", releaseID: "r2" });
   });
 
-  it("rejects incomplete context instead of falling back to another activity", () => {
-    expect(() =>
+  it("returns no locator for incomplete context so the game can run locally", () => {
+    expect(
       readActivityLocator({ pathname: "/game-template/", search: "?game_id=g1" }),
-    ).toThrow("无法定位有效活动");
+    ).toBeNull();
+    expect(
+      readActivityLocator({ pathname: "/game-template/", search: "" }),
+    ).toBeNull();
   });
 });
